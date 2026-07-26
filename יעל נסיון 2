@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yael's Wrapped 2026 | ברוש 93</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: #000;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Heebo', sans-serif;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* קונטיינר אנכי במבנה של נייד */
+        .phone-viewport {
+            width: 100vw;
+            max-width: 420px;
+            height: 100vh;
+            max-height: 880px;
+            background: #080b10;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            overflow: hidden;
+        }
+
+        @media (min-width: 500px) {
+            .phone-viewport {
+                height: 92vh;
+                border-radius: 28px;
+                border: 2px solid rgba(255,255,255,0.1);
+            }
+        }
+
+        /* מסך נעילה */
+        #lock-screen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #0d1117 0%, #161b22 50%, #1db954 150%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .lock-icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+            color: #1db954;
+            background: rgba(29, 185, 84, 0.1);
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(29, 185, 84, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(29, 185, 84, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(29, 185, 84, 0); }
+        }
+
+        #lock-screen h1 {
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        #lock-screen p {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin-bottom: 25px;
+        }
+
+        #password-input {
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 14px 20px;
+            color: #fff;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+            width: 220px;
+            margin-bottom: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        #password-input:focus {
+            border-color: #1db954;
+            box-shadow: 0 0 15px rgba(29, 185, 84, 0.4);
+        }
+
+        #unlock-btn {
+            background: #1db954;
+            color: #000;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #unlock-btn:active { transform: scale(0.95); }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* חלון הדרכה קופץ */
+        #tutorial-modal {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 90;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .tut-card {
+            background: #161b22;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 24px;
+            padding: 30px 20px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .tut-icon {
+            font-size: 40px;
+            color: #1db954;
+            margin-bottom: 15px;
+        }
+
+        .tut-title {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .tut-steps {
+            text-align: right;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .tut-btn {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        /* תוכן ה-Wrapped */
+        #wrapped-content {
+            display: none;
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        /* פסי התקדמות */
+        .progress-container {
+            position: absolute;
+            top: 15px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            gap: 4px;
+            z-index: 20;
+        }
+
+        .progress-bar {
+            height: 3px;
+            background: rgba(255,255,255,0.25);
+            flex-grow: 1;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #fff;
+            width: 0%;
+        }
+
+        /* שקופיות */
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            padding: 55px 24px 35px;
+            justify-content: space-between;
+        }
+
+        .slide.active { display: flex; }
+
+        /* אנימציות אלמנטים */
+        .slide.active .anim-pop { animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .slide.active .anim-slide { animation: slideUp 0.6s ease-out forwards; }
+        .slide.active .anim-delay-1 { animation-delay: 0.2s; }
+        .slide.active .anim-delay-2 { animation-delay: 0.4s; }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.7); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* אזורי נגיעה למעבר */
+        .nav-zone {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 40%;
+            z-index: 15;
+        }
+        .nav-left { left: 0; }
+        .nav-right { right: 0; }
+
+        /* סגנונות רקע שונים לכל שקף */
+        .bg-w0 { background: radial-gradient(circle at top right, #1db954 0%, #000 70%); }
+        .bg-w1 { background: linear-gradient(180deg, #ff0050 0%, #110008 100%); }
+        .bg-w2 { background: radial-gradient(circle at bottom left, #7928ca 0%, #080b10 80%); }
+        .bg-w3 { background: linear-gradient(135deg, #0070f3 0%, #000000 100%); }
+        .bg-w4 { background: radial-gradient(circle at center, #f5a623 0%, #000 85%); }
+        .bg-w5 { background: linear-gradient(180deg, #ff0080 0%, #7928ca 100%); }
+        .bg-w6 { background: radial-gradient(circle at top left, #00dfa2 0%, #050508 75%); }
+        .bg-w7 { background: linear-gradient(135deg, #1db954 0%, #191414 100%); }
+        .bg-final { background: radial-gradient(circle at center, #ffffff 0%, #111 80%); color: #000; }
+
+        .tag-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            align-self: flex-start;
+            border: 1px solid rgba(255,255,255,0.2);
+            opacity: 0;
+        }
+
+        .slide-title {
+            font-weight: 900;
+            font-size: 40px;
+            line-height: 1.05;
+            margin: 10px 0;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            opacity: 0;
+        }
+
+        .content-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 22px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            opacity: 0;
+        }
+
+        .content-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+            color: #eaeaea;
+        }
+
+        .quote-box {
+            font-size: 18px;
+            font-weight: 700;
+            border-right: 4px solid #fff;
+            padding-right: 14px;
+            margin: 15px 0;
+            line-height: 1.4;
+            opacity: 0;
+        }
+
+        .stat-display {
+            font-size: 60px;
+            font-weight: 900;
+            line-height: 1;
+            margin: 15px 0;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            opacity: 0;
+        }
+
+        .final-box {
+            background: #000;
+            color: #fff;
+            padding: 25px;
+            border-radius: 24px;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            opacity: 0;
+        }
+
+        .final-date {
+            font-size: 34px;
+            font-weight: 900;
+            color: #1db954;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-viewport">
+    <div id="lock-screen">
+        <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
+        <h1>YAEL'S WRAPPED</h1>
+        <p>הכניסי את הסיסמה הצוותית לצפייה</p>
+        <input type="text" id="password-input" placeholder="הקלידי סיסמה...">
+        <button id="unlock-btn">פתיחה 🚀</button>
+        <div class="error-msg" id="error-msg">סיסמה שגויה, נסי שוב!</div>
+    </div>
+
+    <div id="tutorial-modal">
+        <div class="tut-card">
+            <div class="tut-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+            <div class="tut-title">איך מנווטים?</div>
+            <div class="tut-steps">
+                👉 <strong>לחיצה בצד ימין:</strong> מעבר לשקף הבא<br>
+                👈 <strong>לחיצה בצד שמאל:</strong> חזרה לשקף הקודם<br>
+                ⌨️ <strong>במחשב:</strong> השתמשי במקשי המקלדת (חצים)
+            </div>
+            <button class="tut-btn" id="start-tut-btn">הבנתי, בואי נתחיל! ✨</button>
+        </div>
+    </div>
+
+    <div id="wrapped-content">
+        <div class="progress-container" id="prog-container"></div>
+        
+        <div class="nav-zone nav-left" onclick="prevSlide()"></div>
+        <div class="nav-zone nav-right" onclick="nextSlide()"></div>
+
+        <div class="slide active bg-w0">
+            <div>
+                <span class="tag-badge anim-pop">START OF TRAINING</span>
+                <div class="slide-title anim-slide anim-delay-1">YAEL'S<br>BAHAD 1<br>WRAPPED</div>
+            </div>
+            <div class="content-card anim-slide anim-delay-2">
+                <p>יעל, מסע פתיחת ההכשרה עבר ברגע. הגיע הזמן לסכם את הדרך המטורפת שעברת שבוע אחר שבוע!</p>
+            </div>
+        </div>
+
+        <div class="slide bg-w1">
+            <div>
+                <span class="tag-badge anim-pop">WEEK 01 • THE BEGINNING</span>
+                <div class="slide-title anim-slide anim-delay-1">שוברת את<br>החומות</div>
+            </div>
+            <div class="quote-box anim-slide anim-delay-1" style="border-color: #ff0050;">
+                "אמרתי לעצמי שאני חייבת לשנות את הגישה וכל הזדמנות והתנסות אני אקח לידיים... אין סיבה שאפחד."
+            </div>
+            <div class="content-card anim-slide anim-delay-2">
+                <p>השבוע הראשון הביא איתו חששות, אבל את קיבלת החלטה אמיצה: לצאת מאזור הנוחות ולהתנפל על כל הזדמנות!</p>
+            </div>
+        </div>
+
+        <div class="slide bg-w2">
+            <div>
+                <span class="tag-badge anim-pop">WEEK 02 • TEAM VIBES</span>
+                <div class="slide-title anim-slide anim-delay-1">חיבור מהיר<br>מהלב</div>
+            </div>
+            <div class="stat-display anim-pop anim-delay-1" style="color: #7928ca;">100%</div>
+            <div class="content-card anim-slide anim-delay-2">
+                <p>הקירות ירדו הרבה יותר מהר ממה שחשבת. השיחות אחד-על-אחד והפתיחות מול הצוות בנו חיבור חזק ואמיתי.</p>
+            </div>
+        </div>
+
+        <div class="slide bg-w3">
+            <div>
+                <span class="tag-badge anim-pop">WEEK 03 • COMMANDER MODE</span>
+                <div class="slide-title anim-slide anim-delay-1">TOP ROLE:<br>ממ"ש צוותית</div>
+            </div>
+            <div class="quote-box anim-slide anim-delay-1" style="border-color: #0070f3;">
+                "היה לי חשוב להגיע לכולם, להרגיש אותם ולראות שהם בסדר."
+            </div>
+            <div class="content-card anim-slide anim-delay-2">
+                <p>שבוע עמוס בסיורים, מבחנים והגנ"ם. הובלת את הצוות בשילוב מנצח של סמכות, אחריות ודאגה אמיתית.</p>
+            </div>
+        </div>
+
+        <div class="slide bg-w4">
+            <div>
+                <span class="tag-badge anim-pop">WEEK 04 • FIELD & SHOOTING</span>
+                <div class="slide-title anim-slide anim-delay-1">מקצועניות<br>בשדה</div>
+            </div>
+            <div class="stat-display anim-pop anim-delay-1" style="color: #f5a623;">LEVEL UP</div>
+            <div class="content-card anim-slide anim-delay-2">
+                <p>מאפס ניסיון בנשק — לביצוע פרט-חוליה בביטחון מלא. שבוע שטח שהוכיח כמה אסרטיביות ועוצמה יש בך.</p>
+            </div>
+        </div>
+
+        <div class="slide bg-w5">
+            <div>
+                <span class="tag-badge anim-pop">WEEK 05 • MID-WAY EVAL</span>
+                <div class="slide-title anim-slide anim-delay-1">עצור אמצע:<br>משמעותית</div>
+            </div>
+            <div class="quote-box anim-slide anim-delay-1" style="border-color: #fff;">
+                "הופתעתי כשנגעו בי האנשים וזה ריגש אותי מאוד... לא חשבתי שככה רואים אותי."
+            </div>
+            <div class="content-card anim-slide anim-delay-2">
+                <p>ברגע האמת גילית כמה את דמות מוערכת, אהובה ומשמעותית עבור כל אחד ואחת מחברי הצוות שלך.</p>
+            </div>
+        </div>
+
+        <div class="slide bg-w6">
+            <div>
+                <span class="tag-badge anim-pop">WEEK 06 • GUARD DUTY</span>
+                <div class="slide-title anim-slide anim-delay-1">שקט,<br>בישולים ואווירה</div>
+            </div>
+            <div class="content-card anim-slide anim-delay-2">
+                <p>שמירות לילה למחשבות, בישולים משותפים, שיחות וידאו ותחושה של "חופשה" מבוצעת היטב שהטעינה אותך באנרגיות.</p>
+            </div>
+        </div>
+
+        <div class="slide bg-w7">
+            <div>
+                <span class="tag-badge anim-pop">MESSAGE FROM COMMANDER</span>
+                <div class="slide-title anim-slide anim-delay-1">גאה בך,<br>יעל! ❤️</div>
+            </div>
+            <div class="content-card anim-slide anim-delay-2">
+                <p>לראות אותך צומחת מתוך השקט לאסרטיביות, פתיחות וביטחון עצמי זו זכות ענקית. תאמיני בקול שלך — יש לו המון מה להשמיע!</p>
+            </div>
+        </div>
+
+        <div class="slide bg-final" style="justify-content: center; text-align: center;">
+            <span class="tag-badge anim-pop" style="align-self: center; background: #000; color: #fff;">THE FINAL COUNTDOWN</span>
+            <div class="slide-title anim-slide anim-delay-1" style="font-size: 42px;">נפגש<br>בטקס הסיום!</div>
+            
+            <div class="final-box anim-slide anim-delay-2">
+                <div style="font-size: 13px; font-weight: 700; color: #aaa;">SAVE THE DATE</div>
+                <div class="final-date">11/08/2026</div>
+            </div>
+
+            <p class="anim-slide anim-delay-2" style="margin-top: 30px; font-weight: 900; color: #000;">בהצלחה בהמשך, ברוש 93! 🎓</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const progContainer = document.getElementById('prog-container');
+    let currentSlide = 0;
+
+    // יצירת פסי התקדמות
+    slides.forEach(() => {
+        const bar = document.createElement('div');
+        bar.className = 'progress-bar';
+        bar.innerHTML = '<div class="progress-fill"></div>';
+        progContainer.appendChild(bar);
+    });
+
+    const progressBars = document.querySelectorAll('.progress-bar');
+
+    function updateProgress() {
+        progressBars.forEach((bar, i) => {
+            const fill = bar.querySelector('.progress-fill');
+            if (i < currentSlide) {
+                fill.style.width = '100%';
+            } else if (i === currentSlide) {
+                fill.style.width = '100%';
+                fill.style.transition = 'width 5s linear';
+            } else {
+                fill.style.width = '0%';
+                fill.style.transition = 'none';
+            }
+        });
+    }
+
+    function showSlide(n) {
+        slides.forEach(s => s.classList.remove('active'));
+        slides[n].classList.add('active');
+        updateProgress();
+    }
+
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+    }
+
+    // מנגנון סיסמה
+    function checkPassword() {
+        const input = document.getElementById('password-input').value.trim();
+        const errorMsg = document.getElementById('error-msg');
+
+        if (input === 'ברוש 93' || input === 'ברוש93') {
+            document.getElementById('lock-screen').style.display = 'none';
+            document.getElementById('tutorial-modal').style.display = 'flex';
+        } else {
+            errorMsg.style.display = 'block';
+            document.getElementById('password-input').style.borderColor = '#ff4d4d';
+        }
+    }
+
+    document.getElementById('unlock-btn').addEventListener('click', checkPassword);
+    
+    document.getElementById('password-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkPassword();
+    });
+
+    // לסגור הדרכה ולהתחיל
+    document.getElementById('start-tut-btn').addEventListener('click', () => {
+        document.getElementById('tutorial-modal').style.display = 'none';
+        document.getElementById('wrapped-content').style.display = 'block';
+        showSlide(0);
+    });
+
+    // ניווט מקלדת
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('wrapped-content').style.display === 'block') {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        }
+    });
+</script>
+</body>
+</html>
